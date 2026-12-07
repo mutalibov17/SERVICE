@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURELIA MOTORS | Luxury Automotive Service & Detailing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 1. STICKY NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">
+        <svg class="logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M24 3L42 13.5V34.5L24 45L6 34.5V13.5L24 3Z" stroke="#D4AF37" stroke-width="2"/>
+          <path d="M13 28C15.5 21 20 18 24 18C28 18 32.5 21 35 28" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="17" cy="29" r="2.5" fill="#D4AF37"/>
+          <circle cx="31" cy="29" r="2.5" fill="#D4AF37"/>
+          <path d="M20 29H28" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div class="logo-text">
+          <span class="brand-name">AURELIA</span>
+          <span class="brand-sub">MOTORS</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="#about" class="nav-link">About Us</a>
+        <a href="#gallery" class="nav-link">Our Gallery</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#booking" class="btn btn-gold nav-cta-mobile">Book Appointment</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#booking" class="btn btn-gold nav-cta-desktop">Book Appointment</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-badge animate-fade-up">TASHKENT’S PREMIER LUXURY AUTO ATELIER</div>
+      <h1 class="hero-title animate-fade-up delay-1">YOUR CAR DESERVES THE BEST</h1>
+      <p class="hero-subtitle animate-fade-up delay-2">
+        Premium automotive care with precision, passion and perfection.
+      </p>
+      <div class="hero-buttons animate-fade-up delay-3">
+        <a href="#services" class="btn btn-gold">Explore Services</a>
+        <a href="#booking" class="btn btn-outline">Book Now</a>
+      </div>
+
+      <div class="hero-stats glass-card animate-fade-up delay-4">
+        <div class="stat-item">
+          <span class="stat-number">10+</span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">5000+</span>
+          <span class="stat-label">Cars Serviced</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">98%</span>
+          <span class="stat-label">Customer Satisfaction</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SERVICES CAROUSEL -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-header-flex">
+        <div>
+          <span class="section-kicker">BESPOKE ENGINEERING</span>
+          <h2 class="section-title">Signature Automotive Services</h2>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="servicePrev" aria-label="Previous Service">←</button>
+          <button class="carousel-btn" id="serviceNext" aria-label="Next Service">→</button>
+        </div>
+      </div>
+
+      <div class="services-viewport" id="servicesViewport">
+        <div class="services-track" id="servicesTrack">
+          <!-- Cards populated cleanly via script.js for interactive details & drag/swipe -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Detail Modal -->
+  <div class="modal-backdrop" id="serviceModal" aria-hidden="true">
+    <div class="modal-card glass-card">
+      <button class="modal-close" id="closeServiceModal" aria-label="Close modal">×</button>
+      <img src="" alt="" id="modalServiceImg" class="modal-img" />
+      <div class="modal-body">
+        <span class="modal-price" id="modalServicePrice"></span>
+        <h3 id="modalServiceTitle"></h3>
+        <p id="modalServiceDesc"></p>
+        <ul class="modal-checklist" id="modalServiceIncludes"></ul>
+        <a href="#booking" class="btn btn-gold modal-book-btn" id="modalBookBtn">Select & Book This Service</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. PRICING SECTION -->
+  <section class="section section-dark" id="pricing">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="section-kicker">TRANSPARENT PACKAGES</span>
+        <h2 class="section-title">Maintenance & Care Tiers</h2>
+        <p class="section-desc">Curated maintenance packages tailored for executive sedans, luxury SUVs, and performance sports cars.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- BASIC -->
+        <div class="pricing-card glass-card">
+          <div class="plan-header">
+            <h3 class="plan-name">BASIC</h3>
+            <p class="plan-tagline">Essential Diagnostics & Health Check</p>
+            <div class="plan-price">
+              <span class="price-prefix">Starting at</span>
+              <span class="price-amount">199,000 <small>UZS</small></span>
+            </div>
+          </div>
+          <ul class="plan-features">
+            <li><span class="check-icon">✓</span> Computer diagnostics</li>
+            <li><span class="check-icon">✓</span> Oil inspection</li>
+            <li><span class="check-icon">✓</span> General vehicle inspection</li>
+          </ul>
+          <a href="#booking" class="btn btn-outline btn-full select-plan-btn" data-plan="Computer Diagnostics">Choose Basic</a>
+        </div>
+
+        <!-- STANDARD (MOST POPULAR) -->
+        <div class="pricing-card pricing-popular glass-card">
+          <div class="popular-badge">MOST POPULAR</div>
+          <div class="plan-header">
+            <h3 class="plan-name">STANDARD</h3>
+            <p class="plan-tagline">Complete Mechanical & Fluid Refresh</p>
+            <div class="plan-price">
+              <span class="price-prefix">Starting at</span>
+              <span class="price-amount">499,000 <small>UZS</small></span>
+            </div>
+          </div>
+          <ul class="plan-features">
+            <li><span class="check-icon">✓</span> Full diagnostics</li>
+            <li><span class="check-icon">✓</span> Oil and filter replacement</li>
+            <li><span class="check-icon">✓</span> Brake inspection</li>
+            <li><span class="check-icon">✓</span> Suspension inspection</li>
+          </ul>
+          <a href="#booking" class="btn btn-gold btn-full select-plan-btn" data-plan="Oil Change">Choose Standard</a>
+        </div>
+
+        <!-- PREMIUM -->
+        <div class="pricing-card glass-card">
+          <div class="plan-header">
+            <h3 class="plan-name">PREMIUM</h3>
+            <p class="plan-tagline">Concierge Overhaul & Showroom Detailing</p>
+            <div class="plan-price">
+              <span class="price-prefix">Starting at</span>
+              <span class="price-amount">999,000 <small>UZS</small></span>
+            </div>
+          </div>
+          <ul class="plan-features">
+            <li><span class="check-icon">✓</span> Complete vehicle inspection</li>
+            <li><span class="check-icon">✓</span> Advanced diagnostics</li>
+            <li><span class="check-icon">✓</span> Engine inspection</li>
+            <li><span class="check-icon">✓</span> Interior detailing</li>
+            <li><span class="check-icon">✓</span> Priority service</li>
+          </ul>
+          <a href="#booking" class="btn btn-outline btn-full select-plan-btn" data-plan="Car Detailing">Choose Premium</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. WHY CHOOSE US -->
+  <section class="section" id="why-us">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="section-kicker">THE AURELIA STANDARD</span>
+        <h2 class="section-title">Why Discerning Drivers Choose Us</h2>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card glass-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8">
+              <path d="M12 2L15 8L21 9L16.5 14L18 20L12 17L6 20L7.5 14L3 9L9 8L12 2Z"/>
+            </svg>
+          </div>
+          <h3>Professional Mechanics</h3>
+          <p>Factory-trained master technicians specialized in European, Japanese, and American luxury marques.</p>
+        </div>
+
+        <div class="feature-card glass-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <path d="M8 21H16M12 17V21"/>
+            </svg>
+          </div>
+          <h3>Modern Equipment</h3>
+          <p>Dealer-level telemetry, 3D laser wheel alignment, and precision hydraulic lifts for zero-compromise accuracy.</p>
+        </div>
+
+        <div class="feature-card glass-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7V12L15 15"/>
+            </svg>
+          </div>
+          <h3>Genuine Parts</h3>
+          <p>100% authentic OEM components and certified synthetic lubricants sourced directly from official distributors.</p>
+        </div>
+
+        <div class="feature-card glass-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8">
+              <path d="M12 22S20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z"/>
+              <path d="M9 12L11 14L15 10"/>
+            </svg>
+          </div>
+          <h3>Warranty on Services</h3>
+          <p>Every mechanical repair and detailing treatment is backed by a documented workmanship guarantee.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ABOUT US -->
+  <section class="section section-dark" id="about">
+    <div class="container about-grid">
+      <div class="about-image-wrap">
+        <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1000&q=80" alt="Aurelia Motors Luxury Workshop" class="about-img" />
+        <div class="about-floating-badge glass-card">
+          <span class="gold-num">10+</span>
+          <span>Years of Engineering Mastery</span>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <span class="section-kicker">OUR HERITAGE</span>
+        <h2 class="section-title">Precision Craftsmanship for Modern Machines</h2>
+        <p class="about-text">
+          Founded with a singular vision to elevate automotive maintenance in Tashkent, <strong>Aurelia Motors</strong> bridges the gap between dealership-grade engineering and boutique concierge hospitality.
+        </p>
+        <p class="about-text">
+          From routine synthetic oil changes and intricate engine rebuilds to multi-stage paint correction, every vehicle receives an itemized digital health report and white-glove care.
+        </p>
+
+        <div class="about-stats-row">
+          <div class="about-stat">
+            <strong>14</strong>
+            <span>Service Bays</span>
+          </div>
+          <div class="about-stat">
+            <strong>28</strong>
+            <span>Certified Specialists</span>
+          </div>
+          <div class="about-stat">
+            <strong>100%</strong>
+            <span>OEM Diagnostics</span>
+          </div>
+        </div>
+
+        <a href="#booking" class="btn btn-gold">Learn More & Schedule Visit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CAR GALLERY & LIGHTBOX -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="section-kicker">VISUAL PORTFOLIO</span>
+        <h2 class="section-title">Inside the Aurelia Atelier</h2>
+        <div class="gallery-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="luxury">Luxury Cars</button>
+          <button class="filter-btn" data-filter="workshop">Workshop</button>
+          <button class="filter-btn" data-filter="detailing">Before & After Detailing</button>
+          <button class="filter-btn" data-filter="repair">Repair Process</button>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item" data-category="luxury" data-caption="Porsche 911 GT3 — Full Ceramic Shield & Alignment">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" alt="Porsche 911 Luxury Sports Car" />
+          <div class="gallery-overlay"><span>Luxury Cars</span><h4>Porsche 911 GT3</h4></div>
+        </div>
+
+        <div class="gallery-item" data-category="workshop" data-caption="Climate-Controlled Diagnostic & Hydraulic Bay">
+          <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=800&q=80" alt="Modern Auto Service Workshop" />
+          <div class="gallery-overlay"><span>Workshop</span><h4>Precision Service Bay</h4></div>
+        </div>
+
+        <div class="gallery-item" data-category="detailing" data-caption="Before & After: 3-Stage Paint Correction & Mirror Gloss Finish">
+          <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=800&q=80" alt="Before and After Car Detailing" />
+          <div class="gallery-overlay"><span>Before & After Detailing</span><h4>Mirror Paint Restoration</h4></div>
+        </div>
+
+        <div class="gallery-item" data-category="repair" data-caption="V8 Twin-Turbo Engine Calibration & Timing Overhaul">
+          <img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=800&q=80" alt="Engine Repair Process" />
+          <div class="gallery-overlay"><span>Repair Process</span><h4>V8 Engine Overhaul</h4></div>
+        </div>
+
+        <div class="gallery-item" data-category="luxury" data-caption="Mercedes-AMG GT — Performance Brake & Fluid Service">
+          <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80" alt="Mercedes AMG Luxury Coupe" />
+          <div class="gallery-overlay"><span>Luxury Cars</span><h4>Mercedes-AMG GT</h4></div>
+        </div>
+
+        <div class="gallery-item" data-category="detailing" data-caption="Before & After: Deep Nappa Leather & Alcantara Restoration">
+          <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80" alt="Luxury Interior Detailing" />
+          <div class="gallery-overlay"><span>Before & After Detailing</span><h4>Bespoke Cabin Detailing</h4></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close Lightbox">×</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous Image">❮</button>
+    <div class="lightbox-content">
+      <img src="" alt="" id="lightboxImg" />
+      <p id="lightboxCaption"></p>
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next Image">❯</button>
+  </div>
+
+  <!-- 8. BOOKING SECTION -->
+  <section class="section section-dark" id="booking">
+    <div class="container booking-wrapper">
+      <div class="booking-info">
+        <span class="section-kicker">RESERVE YOUR BAY</span>
+        <h2 class="section-title">Book an Appointment</h2>
+        <p class="section-desc">
+          Select your preferred service and time slot. A dedicated service advisor will reach out via phone or Telegram to confirm your bay reservation.
+        </p>
+        <div class="booking-perks">
+          <div class="perk-item"><span>01</span> Complimentary espresso lounge & high-speed Wi-Fi</div>
+          <div class="perk-item"><span>02</span> Digital multi-point inspection report with photos</div>
+          <div class="perk-item"><span>03</span> Transparent upfront UZS estimate before any work begins</div>
+        </div>
+      </div>
+
+      <div class="booking-form-card glass-card">
+        <form id="bookingForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="customerName">Customer Name *</label>
+              <input type="text" id="customerName" name="customerName" placeholder="e.g. Timur Karimov" required />
+              <small class="error-msg" id="errName"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="phoneNumber">Phone Number *</label>
+              <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="+998 90 123 45 67" required />
+              <small class="error-msg" id="errPhone"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="carModel">Car Brand & Model *</label>
+              <input type="text" id="carModel" name="carModel" placeholder="e.g. BMW X5 M50i / Chevrolet Malibu" required />
+              <small class="error-msg" id="errCar"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="serviceSelect">Select Service *</label>
+              <select id="serviceSelect" name="serviceSelect" required>
+                <option value="">-- Choose a Service --</option>
+                <option value="Engine Repair">Engine Repair — 500,000 UZS</option>
+                <option value="Oil Change">Oil Change — 150,000 UZS</option>
+                <option value="Computer Diagnostics">Computer Diagnostics — 100,000 UZS</option>
+                <option value="Brake System Repair">Brake System Repair — 250,000 UZS</option>
+                <option value="Suspension Repair">Suspension Repair — 300,000 UZS</option>
+                <option value="Transmission Service">Transmission Service — 450,000 UZS</option>
+                <option value="Air Conditioning">Air Conditioning — 200,000 UZS</option>
+                <option value="Car Detailing">Car Detailing — 350,000 UZS</option>
+                <option value="Tire Replacement">Tire Replacement — 120,000 UZS</option>
+                <option value="Car Wash">Car Wash — 80,000 UZS</option>
+              </select>
+              <small class="error-msg" id="errService"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="preferredDate">Preferred Date *</label>
+              <input type="date" id="preferredDate" name="preferredDate" required />
+              <small class="error-msg" id="errDate"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="preferredTime">Preferred Time *</label>
+              <input type="time" id="preferredTime" name="preferredTime" required />
+              <small class="error-msg" id="errTime"></small>
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="additionalMessage">Additional Message (Optional)</label>
+            <textarea id="additionalMessage" name="additionalMessage" rows="3" placeholder="Describe any specific symptoms, noises, or detailing preferences..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-full">Submit Appointment</button>
+        </form>
+
+        <!-- Client-side confirmation preview (clearly indicates local preview without claiming backend storage) -->
+        <div class="booking-success" id="bookingSuccess" hidden>
+          <div class="success-icon">✓</div>
+          <h3>Appointment Request Prepared</h3>
+          <p id="bookingSummaryText"></p>
+          <p class="demo-note">
+            Note: This is an interactive front-end preview—your details have been validated locally and were not transmitted to an external server. For immediate dispatch, tap below to send directly via Telegram.
+          </p>
+          <div class="success-actions">
+            <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Send via Telegram</a>
+            <button type="button" class="btn btn-outline" id="resetBookingBtn">Edit or Book Another</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CUSTOMER REVIEWS -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <div class="section-header-flex">
+        <div>
+          <span class="section-kicker">CLIENT TESTIMONIALS</span>
+          <h2 class="section-title">Trusted by Enthusiasts & Executives</h2>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="reviewPrev" aria-label="Previous Review">←</button>
+          <button class="carousel-btn" id="reviewNext" aria-label="Next Review">→</button>
+        </div>
+      </div>
+
+      <div class="reviews-slider" id="reviewsSlider">
+        <!-- Populated via script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FAQ SECTION -->
+  <section class="section section-dark" id="faq">
+    <div class="container faq-container">
+      <div class="section-header-center">
+        <span class="section-kicker">FREQUENTLY ASKED QUESTIONS</span>
+        <h2 class="section-title">Everything You Need to Know</h2>
+      </div>
+
+      <div class="accordion" id="faqAccordion">
+        <div class="accordion-item glass-card">
+          <button class="accordion-header" aria-expanded="false">
+            <span>How long does a repair take?</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-body">
+            <p>Routine maintenance such as an oil change, computer diagnostics, or tire replacement typically takes 45 to 90 minutes. Complex engine, suspension, or transmission repairs take between 1 and 3 business days depending on parts availability, with real-time progress updates sent to you.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item glass-card">
+          <button class="accordion-header" aria-expanded="false">
+            <span>Do you provide a service warranty?</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-body">
+            <p>Yes. All mechanical labor is covered by a 6-month or 10,000 km workmanship warranty, and all OEM spare parts sourced through Aurelia Motors carry full manufacturer warranty protection.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item glass-card">
+          <button class="accordion-header" aria-expanded="false">
+            <span>Can I book online?</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-body">
+            <p>Yes. You can schedule your preferred service, date, and time directly through our online booking form above or reach out to our concierge desk via Telegram for instant bay scheduling.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item glass-card">
+          <button class="accordion-header" aria-expanded="false">
+            <span>Do you work with all car brands?</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-body">
+            <p>We service all major European, Japanese, Korean, and American brands—including Mercedes-Benz, BMW, Audi, Porsche, Lexus, Toyota, Land Rover, Zeekr, BYD, and Chevrolet—using brand-specific diagnostic interfaces.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item glass-card">
+          <button class="accordion-header" aria-expanded="false">
+            <span>Are spare parts included in the price?</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-body">
+            <p>Listed starting prices cover professional labor and diagnostics. After completing our initial inspection, we provide an itemized quote in UZS detailing exact OEM or certified aftermarket part costs for your approval before installing anything.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. CONTACT SECTION -->
+  <section class="section" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-details">
+        <span class="section-kicker">VISIT OUR FACILITY</span>
+        <h2 class="section-title">Contact & Location</h2>
+        <p class="section-desc">Drop by for a complimentary visual consultation or message our service desk directly.</p>
+
+        <div class="contact-list">
+          <div class="contact-item">
+            <span class="contact-label">Phone Number</span>
+            <a href="tel:+998712000000" class="contact-value">+998 (71) 200-00-00</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Workshop Address</span>
+            <span class="contact-value">Amir Temur Avenue 108, Yunusabad District, Tashkent, Uzbekistan</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Working Hours</span>
+            <span class="contact-value">Monday – Sunday: 08:30 – 21:00</span>
+          </div>
+        </div>
+
+        <div class="contact-socials">
+          <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+            Telegram Concierge
+          </a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            Instagram
+          </a>
+        </div>
+      </div>
+
+      <div class="map-placeholder glass-card">
+        <div class="map-grid-bg"></div>
+        <div class="map-pin-card">
+          <div class="pulse-dot"></div>
+          <h4>AURELIA MOTORS TASHKENT</h4>
+          <p>Amir Temur Avenue 108, Tashkent</p>
+          <span class="map-coords">41.3385° N, 69.2847° E</span>
+          <a href="https://maps.google.com/?q=Tashkent" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open in Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <svg class="logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M24 3L42 13.5V34.5L24 45L6 34.5V13.5L24 3Z" stroke="#D4AF37" stroke-width="2"/>
+            <path d="M13 28C15.5 21 20 18 24 18C28 18 32.5 21 35 28" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="17" cy="29" r="2.5" fill="#D4AF37"/>
+            <circle cx="31" cy="29" r="2.5" fill="#D4AF37"/>
+            <path d="M20 29H28" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <div class="logo-text">
+            <span class="brand-name">AURELIA</span>
+            <span class="brand-sub">MOTORS</span>
+          </div>
+        </a>
+        <p class="footer-about">
+          Precision engineering, OEM diagnostics, and bespoke detailing for luxury and performance vehicles in Tashkent.
+        </p>
+        <div class="footer-socials">
+          <a href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram">TG</a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+          <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YT</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#pricing">Pricing Plans</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#gallery">Our Gallery</a></li>
+          <li><a href="#reviews">Client Reviews</a></li>
+          <li><a href="#booking">Book Appointment</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Our Services</h4>
+        <ul>
+          <li><a href="#services">Engine Repair</a></li>
+          <li><a href="#services">Computer Diagnostics</a></li>
+          <li><a href="#services">Transmission Service</a></li>
+          <li><a href="#services">Brake & Suspension</a></li>
+          <li><a href="#services">Car Detailing & Wash</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <ul class="footer-contact">
+          <li>Amir Temur Ave 108, Tashkent</li>
+          <li>+998 (71) 200-00-00</li>
+          <li>concierge@aureliamotors.uz</li>
+          <li>Daily: 08:30 – 21:00</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <p>© 2026 Aurelia Motors. All rights reserved.</p>
+        <p>Crafted for Automotive Excellence.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
